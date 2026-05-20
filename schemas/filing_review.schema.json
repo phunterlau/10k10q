@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FilingReview",
+  "type": "object",
+  "required": ["ticker", "filing", "summary", "findings", "numeric_claims", "risks"],
+  "properties": {
+    "ticker": {"type": "string"},
+    "filing": {
+      "type": "object",
+      "required": ["form", "accession"],
+      "properties": {
+        "form": {"type": "string"},
+        "accession": {"type": "string"},
+        "filing_date": {"type": "string"},
+        "report_date": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "summary": {"type": "string"},
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "numeric_claims": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/numeric_claim"}
+    },
+    "risks": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    }
+  },
+  "$defs": {
+    "evidence_ref": {
+      "type": "object",
+      "properties": {
+        "fact_id": {"type": "string"},
+        "cell_id": {"type": "string"},
+        "paragraph_id": {"type": "string"},
+        "chunk_id": {"type": "string"},
+        "section_id": {"type": "string"},
+        "quote": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "finding": {
+      "type": "object",
+      "required": ["title", "summary", "confidence", "evidence_refs"],
+      "properties": {
+        "title": {"type": "string"},
+        "category": {"type": "string"},
+        "summary": {"type": "string"},
+        "claim_type": {"enum": ["fact", "inference", "question", "risk", "opportunity"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_refs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/evidence_ref"}
+        }
+      },
+      "additionalProperties": true
+    },
+    "numeric_claim": {
+      "type": "object",
+      "required": ["metric", "value", "unit", "period", "evidence_refs"],
+      "properties": {
+        "metric": {"type": "string"},
+        "value": {"type": "number"},
+        "unit": {"type": "string"},
+        "scale": {"type": "number"},
+        "period": {"type": "string"},
+        "evidence_refs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/evidence_ref"}
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

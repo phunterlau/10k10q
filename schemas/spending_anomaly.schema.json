@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpendingAnomalyReport",
+  "type": "object",
+  "required": ["ticker", "reports"],
+  "properties": {
+    "ticker": {"type": "string"},
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["features", "flags"],
+        "properties": {
+          "features": {"type": "object"},
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["flag", "metric", "severity", "interpretation"],
+              "properties": {
+                "flag": {"type": "string"},
+                "metric": {"type": "string"},
+                "value": {},
+                "severity": {"type": "string"},
+                "interpretation": {"type": "string"}
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "properties": {
+    "ticker": {"type": "string"},
+    "ratio_trends": {
+      "type": "object",
+      "description": "Cross-filing QoQ/YoY deltas for key intensity ratios",
+      "properties": {
+        "rd_intensity_pct":  {"type": "array", "items": {"$ref": "#/$defs/ratio_step"}},
+        "sga_intensity_pct": {"type": "array", "items": {"$ref": "#/$defs/ratio_step"}},
+        "sbc_intensity_pct": {"type": "array", "items": {"$ref": "#/$defs/ratio_step"}},
+        "gross_margin_pct":  {"type": "array", "items": {"$ref": "#/$defs/ratio_step"}}
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "ratio_step": {
+      "type": "object",
+      "required": ["from_period_end", "to_period_end", "from_value", "to_value", "change", "change_type"],
+      "properties": {
+        "from_period_end": {"type": "string"},
+        "to_period_end":   {"type": "string"},
+        "from_value":      {"type": "number"},
+        "to_value":        {"type": "number"},
+        "change":          {"type": "number"},
+        "change_pct":      {"type": ["number", "null"]},
+        "change_type":     {"type": "string", "enum": ["QoQ", "YoY", "cross_period"]},
+        "from_form":       {"type": "string"},
+        "to_form":         {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

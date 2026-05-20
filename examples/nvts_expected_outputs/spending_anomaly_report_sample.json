@@ -1,0 +1,31 @@
+{
+  "ticker": "NVTS",
+  "note": "Illustrative shape only. Run the pipeline to generate source-grounded values from current SEC filings.",
+  "reports": [
+    {
+      "features": {
+        "gross_margin_pct": 37.65,
+        "rd_intensity_pct": 169.4,
+        "sga_intensity_pct": 130.9,
+        "sbc_intensity_pct": 120.2,
+        "rough_cash_runway_periods": 13.34
+      },
+      "flags": [
+        {
+          "flag": "R&D intensity extreme",
+          "metric": "R&D / revenue",
+          "value": 169.4,
+          "severity": "high",
+          "interpretation": "High growth investment burden relative to current revenue base. Bullish only if linked to future AI/data-center design wins and revenue ramp."
+        },
+        {
+          "flag": "SBC economically material",
+          "metric": "SBC / revenue",
+          "value": 120.2,
+          "severity": "high",
+          "interpretation": "Non-cash expense but economically dilutive to owners."
+        }
+      ]
+    }
+  ]
+}

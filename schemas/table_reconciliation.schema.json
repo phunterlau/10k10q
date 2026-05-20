@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TableReconciliation",
+  "type": "object",
+  "required": ["checks", "counts"],
+  "properties": {
+    "normalized_dir": {"type": "string"},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "status"],
+        "properties": {
+          "check": {"type": "string"},
+          "status": {"type": "string"},
+          "computed": {},
+          "reported": {},
+          "diff": {}
+        },
+        "additionalProperties": true
+      }
+    },
+    "counts": {"type": "object"}
+  },
+  "additionalProperties": true
+}

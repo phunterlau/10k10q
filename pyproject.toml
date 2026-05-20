@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec-codex-report-agent"
+version = "0.1.0"
+description = "Deterministic SEC 10-K/10-Q ingestion with table/XBRL extraction and headless Codex review orchestration"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Hongliang Liu"}]
+license = {text = "MIT"}
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "lxml>=5.0",
+  "pandas>=2.0",
+  "requests>=2.31",
+  "pydantic>=2.6",
+  "jsonschema>=4.21",
+  "python-dateutil>=2.8",
+  "PyYAML>=6.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "responses>=0.25",
+  "ruff>=0.6"
+]
+parquet = [
+  "pyarrow>=15.0"
+]
+viz = [
+  "streamlit>=1.35",
+  "plotly>=5.20",
+]
+review = [
+  "anthropic>=0.30",
+]
+openai = [
+  "openai>=1.0",
+]
+
+[project.scripts]
+sec-agent = "sec_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sec_agent*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

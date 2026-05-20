@@ -1,0 +1,27 @@
+sec:
+  base_data_url: "https://data.sec.gov"
+  base_archive_url: "https://www.sec.gov/Archives/edgar/data"
+  ticker_map_url: "https://www.sec.gov/files/company_tickers.json"
+  request_rate_per_second: 8
+  user_agent_env: "SEC_AGENT_USER_AGENT"
+
+normalization:
+  chunk_target_chars: 4500
+  chunk_overlap_chars: 500
+  keep_zero_rows: true
+  preserve_raw_html_hash: true
+
+analysis:
+  spending:
+    high_rd_intensity_pct: 100
+    high_sga_intensity_pct: 80
+    high_sbc_intensity_pct: 30
+    revenue_decline_flag_pct: -25
+    sga_stickiness_threshold_pct: -10
+    inventory_growth_flag_pct: 10
+
+codex:
+  executable: "codex"
+  sandbox: "workspace-write"
+  ask_for_approval: "never"
+  json_stream: true
